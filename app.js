@@ -16,6 +16,17 @@
     window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   }
 
+  /* Hero video: autoplays muted+looping via HTML attrs (works without JS).
+     A looping background video is motion, so stop it and hold the poster frame
+     for anyone who asked for reduced motion. */
+  const hero=document.getElementById('heroVideo');
+  if(hero&&REDUCE){
+    hero.removeAttribute('autoplay');
+    hero.removeAttribute('loop');
+    hero.pause();
+    hero.currentTime=0;
+  }
+
   /* Scroll reveal */
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));

@@ -1,1 +1,9 @@
 .DS_Store
+
+# Camera/source originals. Not web formats (HEIC doesn't render in Chrome/Firefox;
+# .MOV playback is unreliable outside Safari) and ~21MB we don't want GitHub Pages
+# serving. The committed .jpg / .mp4 derivatives are what the site actually uses.
+*.HEIC
+*.heic
+*.MOV
+*.mov
