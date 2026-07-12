@@ -68,17 +68,54 @@
     document.querySelectorAll('.phase[data-phase]').forEach(p=>obs.observe(p));
   })();
 
-  /* Contact form */
+  /* Contact form.
+     This actually sends now. GitHub Pages is static (no server), so the POST goes to
+     FormSubmit, which relays it to team@vexautosort.com. The old version only built a
+     mailto: link, which sent nothing and did nothing at all if the visitor had no mail
+     app configured.
+     ONE-TIME SETUP: the first submission triggers a confirmation email to
+     team@vexautosort.com. Until someone clicks that link, messages are NOT delivered. */
   (function(){
     const btn=document.getElementById('sendBtn'); if(!btn)return;
-    const note=document.getElementById('formNote'),email=document.getElementById('email'),subject=document.getElementById('subject'),inquiry=document.getElementById('inquiry');
-    btn.addEventListener('click',()=>{
-      const valid=/\S+@\S+\.\S+/.test(email.value)&&inquiry.value.trim().length>0;
-      if(!valid){note.classList.remove('ok');note.textContent='Add a valid email and a short message first.';return;}
-      const subj=encodeURIComponent(subject.value.trim()||'Message from vexautosort.com');
-      const body=encodeURIComponent(inquiry.value.trim()+'\n\nFrom: '+email.value.trim());
-      window.location.href='mailto:team@vexautosort.com?subject='+subj+'&body='+body;
-      note.classList.add('ok');note.textContent='Thanks. Your email app should open with the message ready to send.';
+    const ENDPOINT='https://formsubmit.co/ajax/team@vexautosort.com';
+    const note=document.getElementById('formNote'),
+          email=document.getElementById('email'),
+          subject=document.getElementById('subject'),
+          inquiry=document.getElementById('inquiry');
+
+    function say(msg,ok){note.classList.toggle('ok',!!ok);note.textContent=msg;}
+
+    btn.addEventListener('click',async()=>{
+      if(btn.disabled)return;
+      if(!/\S+@\S+\.\S+/.test(email.value)||!inquiry.value.trim()){
+        say('Add a valid email and a short message first.',false);return;
+      }
+      const label=btn.innerHTML;
+      btn.disabled=true; btn.style.opacity='0.65'; say('Sending...',false);
+      try{
+        const res=await fetch(ENDPOINT,{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify({
+            email:email.value.trim(),
+            _subject:subject.value.trim()||'Message from vexautosort.com',
+            message:inquiry.value.trim(),
+            _template:'table',
+            _captcha:'false'
+          })
+        });
+        const data=await res.json().catch(()=>({}));
+        if(res.ok&&String(data.success)==='true'){
+          say('Thanks. Your message is on its way, we will get back to you soon.',true);
+          email.value=subject.value=inquiry.value='';
+        }else{
+          say('That did not send. Email us directly at team@vexautosort.com.',false);
+        }
+      }catch(err){
+        say('That did not send. Email us directly at team@vexautosort.com.',false);
+      }finally{
+        btn.disabled=false; btn.style.opacity=''; btn.innerHTML=label;
+      }
     });
   })();
 
