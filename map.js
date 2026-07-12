@@ -10,11 +10,10 @@
   contacts.forEach(c=>{
     const [x,y]=project(c.lon,c.lat);
     const g=document.createElementNS(NS,'g');g.setAttribute('class','pin');g.setAttribute('transform','translate('+x+','+y+')');
-    const halo=document.createElementNS(NS,'circle');halo.setAttribute('class','halo');halo.setAttribute('r','3');
     const ping=document.createElementNS(NS,'circle');ping.setAttribute('class','ping');ping.setAttribute('r','6');
     const dot=document.createElementNS(NS,'circle');dot.setAttribute('class','dot');dot.setAttribute('r','2.2');
     const hit=document.createElementNS(NS,'circle');hit.setAttribute('r','16');hit.setAttribute('fill','transparent');
-    g.appendChild(halo);g.appendChild(ping);g.appendChild(dot);g.appendChild(hit);svg.appendChild(g);
+    g.appendChild(ping);g.appendChild(dot);g.appendChild(hit);svg.appendChild(g);
     function show(){const rect=wrap.getBoundingClientRect(),svgRect=svg.getBoundingClientRect();const px=svgRect.left-rect.left+(x/1000)*svgRect.width;const py=svgRect.top-rect.top+(y/500)*svgRect.height;tip.style.left=px+'px';tip.style.top=py+'px';tip.querySelector('.name').textContent=c.name;tip.querySelector('.coord').textContent=c.note+'  ·  '+Math.abs(c.lat).toFixed(1)+'°'+(c.lat>=0?'N':'S')+', '+Math.abs(c.lon).toFixed(1)+'°'+(c.lon>=0?'E':'W');tip.classList.add('show');}
     function hide(){tip.classList.remove('show');}
     g.addEventListener('mouseenter',show);g.addEventListener('mousemove',show);g.addEventListener('mouseleave',hide);
