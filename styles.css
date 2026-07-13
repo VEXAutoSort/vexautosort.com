@@ -83,7 +83,10 @@ section{padding:var(--s9) 0;}
 .section-head{margin-bottom:var(--s7);max-width:640px;}
 .section-head h2{font-size:clamp(1.9rem,4.4vw,2.9rem);margin-bottom:var(--s4);}
 .section-head p{color:var(--ink-2);font-size:1.08rem;}
-.page-top{padding-top:calc(var(--s8) + 68px);}
+/* Inner pages (team/timeline/sponsors/mentors/contact). The nav is sticky and in
+   flow, so it already contributes its own height; 132px on top of that started the
+   content far too low. Home does not use this class. */
+.page-top{padding-top:var(--s7);}
 
 /* restrained reveal: short fade + small lift */
 .reveal{opacity:0;transform:translateY(12px);transition:opacity 0.5s ease-out,transform 0.5s var(--ease);}
@@ -495,7 +498,7 @@ section{padding:var(--s9) 0;}
   .nav-links a.active::after{display:none;}
   .nav-toggle{display:block;}
   section{padding:var(--s8) 0;}
-  .page-top{padding-top:var(--s7);}
+  .page-top{padding-top:var(--s6);}
   .target,.feature-box{padding:var(--s5);}
   .footer-inner{flex-direction:column;align-items:flex-start;}
 }
