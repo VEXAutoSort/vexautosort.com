@@ -70,14 +70,14 @@
 
   /* Contact form.
      This actually sends now. GitHub Pages is static (no server), so the POST goes to
-     FormSubmit, which relays it to team@vexautosort.com. The old version only built a
+     FormSubmit, which relays it to vexautosort@gmail.com. The old version only built a
      mailto: link, which sent nothing and did nothing at all if the visitor had no mail
      app configured.
      ONE-TIME SETUP: the first submission triggers a confirmation email to
-     team@vexautosort.com. Until someone clicks that link, messages are NOT delivered. */
+     vexautosort@gmail.com. Until someone clicks that link, messages are NOT delivered. */
   (function(){
     const btn=document.getElementById('sendBtn'); if(!btn)return;
-    const ENDPOINT='https://formsubmit.co/ajax/team@vexautosort.com';
+    const ENDPOINT='https://formsubmit.co/ajax/vexautosort@gmail.com';
     const note=document.getElementById('formNote'),
           email=document.getElementById('email'),
           subject=document.getElementById('subject'),
@@ -109,10 +109,14 @@
           say('Thanks. Your message is on its way, we will get back to you soon.',true);
           email.value=subject.value=inquiry.value='';
         }else{
-          say('That did not send. Email us directly at team@vexautosort.com.',false);
+          // Log the real reason. The usual one is the form still needing its
+          // one-time activation click, which a generic message would hide.
+          console.error('Contact form rejected:',data.message||res.status);
+          say('That did not send. Email us directly at vexautosort@gmail.com.',false);
         }
       }catch(err){
-        say('That did not send. Email us directly at team@vexautosort.com.',false);
+        console.error('Contact form network error:',err);
+        say('That did not send. Email us directly at vexautosort@gmail.com.',false);
       }finally{
         btn.disabled=false; btn.style.opacity=''; btn.innerHTML=label;
       }
