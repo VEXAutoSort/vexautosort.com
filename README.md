@@ -2,7 +2,7 @@
 
 Website for VEXAutoSort, an autonomous robotic arm that sorts VEX hardware using imitation learning.
 
-Static site (HTML/CSS/JS), no build step, no dependencies. Repo: https://github.com/HenryW0225/AutoSort
+Static site (HTML/CSS/JS), no build step, no dependencies. Repo: https://github.com/VEXAutoSort/SO-ARM101CodeBase
 
 ## Files
 
