@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Blank profile">
+  <rect width="400" height="500" fill="#F1EEEB"/>
+  <g fill="#C4BFB9">
+    <circle cx="200" cy="196" r="82"/>
+    <path d="M64 500 C64 358 126 300 200 300 C274 300 336 358 336 500 Z"/>
+  </g>
+</svg>
