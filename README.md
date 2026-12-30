@@ -1,7 +1,7 @@
 # vexautosort.com
 
-The VEXAutoSort landing page. One screen: logo, team, mentors. Plain HTML and
-CSS, no build step and no dependencies apart from Google Fonts.
+The VEXAutoSort landing page. One screen: logo, simulation link, mentors. Plain
+HTML and CSS, no build step and no dependencies apart from Google Fonts.
 
 | File | What it is |
 |------|------------|
